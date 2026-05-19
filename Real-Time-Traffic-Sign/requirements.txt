@@ -1,0 +1,30 @@
+# base ----------------------------------------
+Cython>=3.0.0
+matplotlib>=3.10.0
+numpy>=2.0.0
+opencv-python>=4.10.0
+Pillow>=10.0.0
+PyYAML>=6.0
+scipy>=1.13.0
+tensorboard>=2.20.0
+torch>=2.4.0
+torchvision>=0.19.0
+tqdm>=4.67.0
+
+# logging -------------------------------------
+wandb>=0.22.0
+
+# coco ----------------------------------------
+pycocotools>=2.0.8
+
+# export --------------------------------------
+onnx>=1.19.0
+
+# extras --------------------------------------
+thop>=0.1.1  # FLOPS computation
+seaborn>=0.13.0
+
+# Optional: Uncomment if you need CoreML export for iOS
+# coremltools>=8.0
+# scikit-learn>=1.5.0
+

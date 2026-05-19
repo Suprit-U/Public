@@ -1,0 +1,44 @@
+networks:
+  zitadel:
+
+services:
+  postgresql:
+    image: mirror.gcr.io/library/postgres:17
+    restart: always
+    environment:
+      PGUSER: postgres
+      POSTGRES_PASSWORD: postgres
+    networks:
+      - zitadel
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -d zitadel -U postgres']
+      interval: 10s
+      timeout: 1s
+      retries: 5
+      start_period: 5s
+    ports:
+      - '5432:5432'
+
+  zitadel:
+    image: ghcr.io/zitadel/zitadel:v2.70.6
+    restart: always
+    networks:
+      - zitadel
+    command: >
+      start-from-init --masterkey "MasterKeyNeedsToHave32Characters" --tlsMode disabled
+    environment:
+      ZITADEL_DATABASE_POSTGRES_HOST: postgresql
+      ZITADEL_DATABASE_POSTGRES_PORT: 5432
+      ZITADEL_DATABASE_POSTGRES_DATABASE: zitadel
+      ZITADEL_DATABASE_POSTGRES_USER_USERNAME: zitadel
+      ZITADEL_DATABASE_POSTGRES_USER_PASSWORD: zitadel
+      ZITADEL_DATABASE_POSTGRES_USER_SSL_MODE: disable
+      ZITADEL_DATABASE_POSTGRES_ADMIN_USERNAME: postgres
+      ZITADEL_DATABASE_POSTGRES_ADMIN_PASSWORD: postgres
+      ZITADEL_DATABASE_POSTGRES_ADMIN_SSL_MODE: disable
+      ZITADEL_EXTERNALSECURE: false
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    ports:
+      - '8080:8080'
